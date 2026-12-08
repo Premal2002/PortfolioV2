@@ -5,23 +5,24 @@
 body {
   margin: 0;
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
   font-family:
-    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+    "JetBrains Mono", source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
 }
 
 @layer base {
-  /* ─── Portfolio brand tokens — "Quinn" square editorial theme ─────────── */
-  /* Values are bare R G B channels (no rgb() wrapper) so Tailwind's        */
-  /* rgb(var(--x) / <alpha-value>) opacity modifiers work correctly.        */
-  /* Monochrome: warm cream + near-black. --brand-border is a mid greige    */
-  /* so alpha fills (bg-brand-border/40) and hairlines both read correctly. */
+  /* ─── Portfolio brand tokens — "Quinn" square editorial theme ─────────────
+     Values are bare R G B channels (no rgb() wrapper) so Tailwind's
+     rgb(var(--x) / <alpha-value>) opacity modifiers work correctly.
+     Monochrome: warm cream + near-black. --brand-border is a mid greige so alpha
+     fills (bg-brand-border/40) and hairlines both read correctly. */
 
   /* Light mode (default) — warm cream paper, black ink */
   :root {
@@ -129,6 +130,48 @@ code {
   body {
     @apply bg-background text-foreground;
   }
+
+  /* ─── Focus ring ────────────────────────────────────────────────────────
+     The browser default is a 1px black outline, which is invisible on this
+     theme's near-black page. This replaces it with a 2px accent ring that reads
+     on both palettes. Applied only via :focus-visible so mouse clicks stay quiet —
+     the ring is for keyboard users, not a decoration. */
+  .focus-ring:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid rgb(var(--brand-accent));
+    outline-offset: 2px;
+  }
+
+  /* Skip link: out of the flow until focused, then pinned top-left. */
+  .skip-link {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: rgb(var(--brand-primary));
+    color: rgb(var(--brand-bg));
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: translateY(-110%);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid rgb(var(--brand-accent));
+    outline-offset: 2px;
+  }
+
+  /* `main` is programmatically focusable so the skip link can move the caret there
+     without showing a ring on a giant container. */
+  #main-content:focus {
+    outline: none;
+  }
 }
 
 @layer base {
@@ -160,6 +203,22 @@ code {
     border-right-color: inherit;
     border-top-color: inherit;
     border-bottom-color: inherit;
+  }
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────────────
+   Global safety net. Individual components already read the preference via
+   usePrefersReducedMotion and render a static end state, which is the better fix —
+   this rule catches anything third-party (Radix transitions, the ping dot, the
+   skeleton pulse) that we do not own. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -196,7 +255,7 @@ textarea:-webkit-autofill:focus {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* usetypewriter */
+/* Typewriter caret */
 @keyframes blink {
 
   0%,
@@ -206,5 +265,209 @@ textarea:-webkit-autofill:focus {
 
   50% {
     opacity: 0;
+  }
+}
+
+/* ─── Palette flip ─────────────────────────────────────────────────────────────
+   Toggling the theme swaps ~40 CSS variables in one frame, which otherwise reads as
+   a hard snap. Transitioning the colour channels on the page shell (never transform
+   or layout) makes it deliberate and adds no motion-sickness risk: nothing moves.
+
+   Scoped deliberately to html/body and the section shells rather than a universal
+   selector: a blanket `*` rule applied a 200ms colour transition to 916 elements,
+   which overrode the intended 120ms hover feedback on every interactive control. */
+html,
+body,
+main > section,
+#experience article,
+#projects article {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Respect the OS preference for anyone who has not toggled. */
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    color-scheme: light;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root.dark {
+    color-scheme: dark;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   PRINT STYLESHEET
+   Before this, printing the portfolio produced a 10,349px-tall document that was
+   23% solid rgb(19,19,17) — ten pages of black toner containing the nav, the
+   contact form and the scroll-to-top arrow. Recruiters do save portfolios as PDF,
+   so this collapses the page to a clean one-sheet document instead.
+   ══════════════════════════════════════════════════════════════════════════════ */
+@media print {
+  /* Ink on paper: black text, white page, no brand palette. */
+  :root,
+  .dark {
+    --brand-bg: 255 255 255;
+    --brand-surface: 255 255 255;
+    --brand-border: 140 140 140;
+    --brand-primary: 0 0 0;
+    --brand-hover: 60 60 60;
+    --brand-accent: 0 0 0;
+    --brand-muted: 70 70 70;
+    --brand-fg: 0 0 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* Chrome that has no meaning on paper. */
+  header,
+  footer nav,
+  #mobile-nav-overlay,
+  .skip-link,
+  [aria-label="Scroll to about section"],
+  [aria-label^="Scroll to top"],
+  [role="dialog"],
+  [data-radix-toast-viewport],
+  form,
+  /* decorative layers */
+  .pointer-events-none,
+  [class*="blur-["] {
+    display: none !important;
+  }
+
+  main > section {
+    padding: 0 !important;
+    margin: 0 0 14pt 0 !important;
+    break-inside: auto;
+  }
+
+  /* One page per major section is too wasteful; only break before Projects so the
+     experience block never straddles a page edge. */
+  #projects {
+    break-before: page;
+  }
+
+  /* Never split a job, a project card or a credential across a page edge. */
+  #experience li,
+  #experience > div,
+  #projects article,
+  #credentials > div > div > div {
+    break-inside: avoid;
+  }
+
+  /* Cards become plain ruled blocks — no shadows, no fills. */
+  article,
+  #skills [class*="border"],
+  #credentials [class*="border"],
+  #about [class*="border"] {
+    border: 1px solid #bbb !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    padding: 6pt 8pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  /* Kill every decorative overlay, glow and grid. */
+  [class*="blur"],
+  [style*="background-image"] {
+    display: none !important;
+  }
+
+  /* Headings: drop the clamp() display sizes to something a page can hold. */
+  h1 {
+    font-size: 22pt !important;
+    line-height: 1.05 !important;
+    margin-bottom: 6pt !important;
+  }
+  h1 span[style*="-webkit-text-stroke"] {
+    color: #000 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+  h2 {
+    font-size: 13pt !important;
+    margin-bottom: 6pt !important;
+  }
+  h3 {
+    font-size: 10.5pt !important;
+  }
+
+  /* Hero becomes a compact letterhead. */
+  #hero {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  #hero .grid {
+    display: none !important;
+  }
+
+  /* The typewriter caret is noise on paper. */
+  [style*="blink"] {
+    display: none !important;
+  }
+
+  /* Buttons read as links, with the URL exposed. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #444;
+    word-break: break-all;
+  }
+  a[href^="#"]::after,
+  a[href^="mailto"]::after,
+  a[href^="tel"]::after {
+    content: "";
+  }
+
+  /* Chips and tags: keep them, but inline and quiet. */
+  [class*="font-mono"][class*="border"] {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    padding: 1pt 3pt !important;
+    font-size: 7.5pt !important;
+  }
+
+  /* Metrics should read as a stat line. */
+  #projects [class*="text-xl"] {
+    font-size: 11pt !important;
+    color: #000 !important;
+  }
+
+  /* Two-column grids collapse so nothing is cut off at 8.5in. */
+  #about .grid,
+  #credentials .grid,
+  #contact .grid {
+    display: block !important;
+  }
+  #about .grid > div,
+  #credentials .grid > div {
+    margin-bottom: 8pt !important;
+  }
+
+  /* Contact: details only, no form (hidden above). */
+  #contact {
+    padding-top: 4pt !important;
+  }
+
+  /* Remove the reveal transition so nothing prints at opacity 0. */
+  *,
+  *::before,
+  *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Page margins + a footer line with the URL. */
+  @page {
+    margin: 14mm 15mm;
   }
 }

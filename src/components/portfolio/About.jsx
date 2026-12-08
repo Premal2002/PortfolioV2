@@ -2,8 +2,10 @@
 import React from "react";
 import { personalInfo } from "../../data/mock";
 import { Terminal, Cloud, Zap } from "lucide-react";
-import { useInView, fadeUp } from "../../hooks/useInView";
-import { AboutSkeleton } from "./SectionSkeletons";           // ← NEW
+import { useInView } from "../../hooks/useInView";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { fadeUp, stagger } from "../../lib/motion";
+import { AboutSkeleton } from "./SectionSkeletons";
 
 const highlights = [
   {
@@ -24,46 +26,43 @@ const highlights = [
 ];
 
 const About = () => {
-  const [sectionRef, inView] = useInView();
+  const reducedMotion = usePrefersReducedMotion();
+  // Reduced-motion users skip the skeleton entirely: content is painted immediately
+  // and nothing is deferred behind an observer that may never fire.
+  const [sectionRef, inView] = useInView({ forceVisible: reducedMotion });
+  const motion = (delay) => fadeUp(inView, delay, reducedMotion);
 
-  // ── Show skeleton until section scrolls into view ─────────────────────────
-  if (!inView) return <AboutSkeleton ref={sectionRef} />;   // ← NEW
+  if (!inView) return <AboutSkeleton ref={sectionRef} />;
 
   return (
     <section id="about" className="bg-brand-bg py-16 md:py-20">
-      <div ref={sectionRef} className="max-w-[87.5rem] mx-auto px-10">
+      <div ref={sectionRef} className="max-w-[87.5rem] mx-auto px-6 sm:px-10">
         {/* Section label */}
-        <div
-          style={fadeUp(inView, 0)}
-          className="flex items-center gap-4 mb-12"
-        >
-          <span
-            className="text-brand-muted text-xs font-medium uppercase tracking-[0.2em]"
-            style={{ fontFamily: "'Inter', sans-serif" }}
-          >
+        <div style={motion(0)} className="flex items-center gap-4 mb-10 md:mb-12">
+          <span className="font-mono text-brand-muted text-[11px] font-medium uppercase tracking-[0.2em]">
             01 / About
           </span>
           <div className="h-px flex-1 bg-brand-border/50" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left — text */}
-          <div style={fadeUp(inView, 100)}>
+          <div style={motion(100)}>
             <h2
-              className="text-brand-fg font-black text-4xl md:text-5xl leading-tight mb-8 uppercase"
+              className="text-brand-fg font-black text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 md:mb-8 uppercase"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
               Crafting Modern{" "}
               <span className="text-brand-accent">Software</span> Solutions
             </h2>
             <p
-              className="text-brand-muted text-lg leading-relaxed mb-6"
+              className="text-brand-muted text-base md:text-lg leading-relaxed mb-5"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               {personalInfo.summary}
             </p>
             <p
-              className="text-brand-muted text-lg leading-relaxed"
+              className="text-brand-muted text-base md:text-lg leading-relaxed"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               {personalInfo.summaryExtended}
@@ -71,15 +70,15 @@ const About = () => {
           </div>
 
           {/* Right — highlight cards */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4">
             {highlights.map((item, i) => (
               <div
-                key={i}
-                style={fadeUp(inView, 180 + i * 100)}
-                className="group flex gap-5 p-6 rounded-none border border-brand-border/50 bg-brand-surface/30 hover:bg-brand-border/30 hover:border-brand-primary/30 transition-all duration-300 cursor-default"
+                key={item.title}
+                style={motion(stagger(i))}
+                className="group flex gap-4 sm:gap-5 p-5 sm:p-6 rounded-none border border-brand-border/50 bg-brand-surface/30 hover:bg-brand-border/30 hover:border-brand-primary/30 transition-colors duration-enter ease-token cursor-default"
               >
-                <div className="flex-shrink-0 w-12 h-12 rounded-none bg-brand-border/50 flex items-center justify-center group-hover:bg-brand-primary/10 transition-colors duration-300">
-                  <item.icon size={22} className="text-brand-accent" />
+                <div className="flex-shrink-0 w-11 h-11 rounded-none bg-brand-border/50 flex items-center justify-center group-hover:bg-brand-primary/10 transition-colors duration-enter">
+                  <item.icon size={20} className="text-brand-accent" />
                 </div>
                 <div>
                   <h3

@@ -4,15 +4,18 @@ import {
   Database,
   Globe,
   Container,
-  GitBranch,
   Layers,
-  Cpu,
   Monitor,
   ShoppingCart,
   Ticket,
   Bot,
 } from "lucide-react";
 import React from "react";
+import { navLinks } from "./navigation";
+
+// Nav lives in ./navigation so the command palette can import it without pulling in
+// the whole content set. Re-exported here because components import it from mock.
+export { navLinks };
 
 export const personalInfo = {
   name: "Premal Kadam",
@@ -30,15 +33,6 @@ export const personalInfo = {
   summaryExtended:
     "Experienced in developing responsive user interfaces using React, Next.js, Angular, Single-SPA, and GoJS. Microsoft Azure Fundamentals certified, with a strong focus on maintainable and cloud-native system design.",
 };
-
-export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Credentials", href: "#credentials" },
-  { label: "Contact", href: "#contact" },
-];
 
 export const skills = {
   languages: {
@@ -127,6 +121,10 @@ export const projects = [
     title: "WhatsApp Food Ordering Bot",
     year: "2026",
     icon: React.createElement(Bot, { size: 24 }),
+    metrics: [
+      { value: "E2E", label: "menu → payment flow" },
+      { value: "Geo", label: "distance-based pricing" },
+    ],
     descriptions: [
       "Built a WhatsApp ordering bot (Node.js, MongoDB, WhatsApp Cloud API) handling the full flow — menu, cart, delivery, and payment verification.",
       "Added geolocation-based delivery pricing and a React + TypeScript admin dashboard with analytics and CSV export.",
@@ -138,7 +136,7 @@ export const projects = [
       "React",
       "TypeScript",
     ],
-    github: "https://github.com/Premal2002/WhatsApp-automation-Bot"
+    github: "https://github.com/Premal2002/WhatsApp-automation-Bot",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -148,6 +146,10 @@ export const projects = [
     title: "TickSync — Movie Ticket Booking System",
     year: "2024",
     icon: React.createElement(Ticket, { size: 24 }),
+    metrics: [
+      { value: "0", label: "double bookings" },
+      { value: "WS", label: "native seat locking" },
+    ],
     descriptions: [
       "Full-stack movie ticket booking platform — ASP.NET Core (.NET 8) backend with Next.js 15 frontend, covering movie discovery, seat selection, payments, and admin management.",
       "Real-time seat locking via native WebSockets — seats locked by one user instantly reflect for all concurrent users, eliminating double-booking without polling.",
@@ -168,6 +170,9 @@ export const projects = [
       "GitHub Actions",
     ],
     github: "https://github.com/Premal2002/TickSyncBackend",
+    // Second public repo; the backend README explicitly says the frontend is not
+    // in that repository, so both links belong on the card.
+    frontend: "https://github.com/Premal2002/TickSyncFrontend",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -177,6 +182,10 @@ export const projects = [
     title: "Device Monitoring System",
     year: "2025",
     icon: React.createElement(Monitor, { size: 24 }),
+    metrics: [
+      { value: "<200ms", label: "telemetry to dashboard" },
+      { value: "GoJS", label: "live topology map" },
+    ],
     descriptions: [
       "Real-time device monitoring platform using ASP.NET Core (.NET 8) and Next.js, with live telemetry pushed via WebSockets for sub-200ms dashboard updates.",
       "GraphQL API (Hot Chocolate) for efficient structured data querying, and interactive network topology visualizations built with GoJS.",
@@ -190,7 +199,7 @@ export const projects = [
       "React",
       "GoJS",
     ],
-    github: "https://github.com/Premal2002/DeviceMonitoringProject"
+    github: "https://github.com/Premal2002/DeviceMonitoringProject",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -200,6 +209,10 @@ export const projects = [
     title: "eShop Microservices Platform",
     year: "2026",
     icon: React.createElement(ShoppingCart, { size: 24 }),
+    metrics: [
+      { value: "3", label: "independent services" },
+      { value: "Async", label: "RabbitMQ messaging" },
+    ],
     descriptions: [
       "Modular e-commerce backend using .NET 8 microservices with DDD and CQRS across Catalog, Ordering, and Basket services.",
       "Async event-driven messaging via RabbitMQ and Docker Compose orchestration with EF Core code-first migrations.",
