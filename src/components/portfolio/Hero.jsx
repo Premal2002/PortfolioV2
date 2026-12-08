@@ -30,7 +30,7 @@ const buildReceipts = () => {
   const years = new Date().getFullYear() - startYear;
   return [
     {
-      key: "Years writing production backend code",
+      key: "Years writing production code",
       value: years,
       note: `since ${startYear}`,
     },

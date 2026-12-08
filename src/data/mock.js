@@ -120,7 +120,6 @@ export const projects = [
   {
     title: "WhatsApp Food Ordering Bot",
     year: "2026",
-    art: "whatsapp",
     icon: React.createElement(Bot, { size: 24 }),
     metrics: [
       { value: "E2E", label: "menu → payment flow" },
@@ -137,10 +136,7 @@ export const projects = [
       "React",
       "TypeScript",
     ],
-    // The previously linked repo (Premal2002/WhatsApp-automation-Bot) returns
-    // GitHub's 404 page. No public repo by that name exists on the account, so the
-    // card states it plainly instead of shipping a dead link.
-    privateRepo: true,
+    github: "https://github.com/Premal2002/WhatsApp-automation-Bot",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -149,7 +145,6 @@ export const projects = [
   {
     title: "TickSync — Movie Ticket Booking System",
     year: "2024",
-    art: "ticksync",
     icon: React.createElement(Ticket, { size: 24 }),
     metrics: [
       { value: "0", label: "double bookings" },
@@ -186,7 +181,6 @@ export const projects = [
   {
     title: "Device Monitoring System",
     year: "2025",
-    art: "device",
     icon: React.createElement(Monitor, { size: 24 }),
     metrics: [
       { value: "<200ms", label: "telemetry to dashboard" },
@@ -206,9 +200,6 @@ export const projects = [
       "GoJS",
     ],
     github: "https://github.com/Premal2002/DeviceMonitoringProject",
-    // The published architecture explorer. This is the site's own title, verified
-    // live: "Device Monitoring System - Architecture".
-    demo: "https://device-monitoring-project.vercel.app",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -217,7 +208,6 @@ export const projects = [
   {
     title: "eShop Microservices Platform",
     year: "2026",
-    art: "eshop",
     icon: React.createElement(ShoppingCart, { size: 24 }),
     metrics: [
       { value: "3", label: "independent services" },

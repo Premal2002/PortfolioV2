@@ -5,7 +5,6 @@ import { useInView } from "../../hooks/useInView";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { fadeIn, stagger, transitionTokens } from "../../lib/motion";
 import { ProjectsSkeleton } from "./SectionSkeletons";
-import ProjectArt from "./ProjectArt";
 
 /**
  * Derive the honest link set for a card.
@@ -103,15 +102,6 @@ const Projects = () => {
                     {project.title}
                   </h3>
                 </div>
-
-                {/* ── Architecture strip ── */}
-                {project.art && (
-                  <div className="relative z-10 mt-4 px-5 sm:px-7">
-                    <div className="border-y border-brand-border/40 py-4">
-                      <ProjectArt name={project.art} />
-                    </div>
-                  </div>
-                )}
 
                 {/* ── Metrics ── */}
                 {project.metrics?.length > 0 && (
