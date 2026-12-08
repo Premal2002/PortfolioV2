@@ -72,6 +72,19 @@ export default {
           5: "hsl(var(--chart-5))",
         },
       },
+      // ─── Motion tokens (see src/lib/motion.js) ────────────────────────────
+      // Defining these as theme values rather than arbitrary `duration-[280ms]`
+      // classes: the arbitrary form is ambiguous between transition- and
+      // animation-duration, and Tailwind warns and may drop it.
+      transitionDuration: {
+        instant: "120ms",
+        enter: "280ms",
+        reveal: "560ms",
+        theme: "200ms",
+      },
+      transitionTimingFunction: {
+        token: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

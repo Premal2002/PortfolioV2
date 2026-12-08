@@ -111,7 +111,7 @@ const NotFound = () => {
           {/* Primary — Go Home */}
           <button
             onClick={goHome}
-            className="inline-flex items-center justify-center gap-2 bg-brand-primary text-brand-bg font-semibold text-sm px-6 py-3.5 rounded-none hover:bg-brand-hover active:scale-[0.97] transition-all duration-300 uppercase focus-ring"
+            className="inline-flex items-center justify-center gap-2 bg-brand-primary text-brand-bg font-semibold text-sm px-6 py-3.5 rounded-none hover:bg-brand-hover active:scale-[0.97] transition-colors duration-enter ease-token uppercase focus-ring"
             style={{
               fontFamily: "'Inter', sans-serif",
               letterSpacing: "-0.03em",
@@ -124,7 +124,7 @@ const NotFound = () => {
           {/* Secondary — Go Back */}
           <button
             onClick={() => window.history.back()}
-            className="inline-flex items-center justify-center gap-2 bg-transparent text-brand-accent font-semibold text-sm px-6 py-3.5 rounded-none border border-brand-hover hover:bg-brand-primary/10 active:scale-[0.97] transition-all duration-300 uppercase focus-ring"
+            className="inline-flex items-center justify-center gap-2 bg-transparent text-brand-accent font-semibold text-sm px-6 py-3.5 rounded-none border border-brand-hover hover:bg-brand-primary/10 active:scale-[0.97] transition-colors duration-enter ease-token uppercase focus-ring"
             style={{
               fontFamily: "'Inter', sans-serif",
               letterSpacing: "-0.03em",
@@ -139,7 +139,7 @@ const NotFound = () => {
         <div style={fade(650)} className="mt-14">
           <button
             onClick={goHome}
-            className="flex items-center gap-0.5 opacity-30 hover:opacity-60 transition-opacity duration-300 select-none focus-ring"
+            className="flex items-center gap-0.5 opacity-30 hover:opacity-60 transition-opacity duration-enter ease-token select-none focus-ring"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             aria-label="Back to home"
           >

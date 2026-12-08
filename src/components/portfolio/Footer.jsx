@@ -19,7 +19,7 @@ const Footer = () => {
                 e.preventDefault();
                 scrollToTop();
               }}
-              className="inline-flex items-center gap-0.5 hover:opacity-80 transition-opacity duration-300 select-none mb-2 focus-ring"
+              className="inline-flex items-center gap-0.5 hover:opacity-80 transition-opacity duration-enter select-none mb-2 focus-ring"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
               <span className="text-brand-muted font-medium text-xl">&lt;</span>
@@ -50,7 +50,7 @@ const Footer = () => {
                     .querySelector(link.href)
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="font-mono text-brand-muted text-[11px] uppercase tracking-[0.1em] hover:text-brand-accent transition-colors duration-300 focus-ring"
+                className="inline-flex min-h-[24px] items-center font-mono text-brand-muted text-[11px] uppercase tracking-[0.1em] hover:text-brand-accent transition-colors duration-instant ease-token focus-ring"
               >
                 {link.label}
               </a>
@@ -61,12 +61,12 @@ const Footer = () => {
           <a
             href="/Premal_Kadam_Resume.pdf"
             download="Premal_Kadam_Resume.pdf"
-            className="inline-flex items-center gap-2 text-brand-muted text-xs font-medium px-4 py-2.5 rounded-none border border-brand-border/50 hover:border-brand-accent hover:text-brand-accent hover:bg-brand-accent/5 transition-all duration-300 group flex-shrink-0 focus-ring"
+            className="inline-flex items-center gap-2 text-brand-muted text-xs font-medium px-4 py-2.5 rounded-none border border-brand-border/50 hover:border-brand-accent hover:text-brand-accent hover:bg-brand-accent/5 transition-colors duration-enter ease-token group flex-shrink-0 focus-ring"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             <Download
               size={13}
-              className="group-hover:translate-y-0.5 transition-transform duration-300"
+              className="group-hover:translate-y-0.5 transition-transform duration-enter"
             />
             Download Resume
           </a>

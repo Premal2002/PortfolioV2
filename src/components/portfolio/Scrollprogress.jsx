@@ -25,7 +25,7 @@ const ScrollProgress = () => {
             <div
                 ref={barRef}
                 className="h-full bg-brand-primary"
-                style={{ width: "0%", transition: "width 0.1s ease-out" }}
+                style={{ width: "0%", transition: "width 120ms cubic-bezier(0.22, 0.61, 0.36, 1)" }}
             />
         </div>
     );

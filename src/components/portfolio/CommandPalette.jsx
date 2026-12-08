@@ -85,7 +85,7 @@ const CommandPalette = ({ onToggleTheme, isDark }) => {
         onClick={() => setOpen(true)}
         aria-hidden="true"
         tabIndex={-1}
-        className="hidden lg:inline-flex items-center gap-2 text-brand-muted/70 text-xs font-medium px-2.5 py-1.5 rounded-none border border-brand-border/50 hover:border-brand-accent/60 hover:text-brand-accent transition-colors duration-300"
+        className="hidden lg:inline-flex items-center gap-2 text-brand-muted/70 text-xs font-medium min-h-[24px] px-2.5 py-1.5 rounded-none border border-brand-border/50 hover:border-brand-accent/60 hover:text-brand-accent transition-colors duration-instant ease-token"
         style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
       >
         <span>{shortcut} K</span>
@@ -227,7 +227,7 @@ const PaletteItem = ({ onSelect, icon, label, hint }) => (
     className={cn(
       "flex cursor-pointer items-center gap-3 px-2 py-2.5 text-sm text-brand-muted",
       "data-[selected=true]:bg-brand-border/40 data-[selected=true]:text-brand-fg",
-      "transition-colors duration-150"
+      "transition-colors duration-instant ease-token"
     )}
   >
     <span className="shrink-0 text-brand-accent/70">{icon}</span>

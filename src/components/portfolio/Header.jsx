@@ -78,7 +78,7 @@ const Header = ({ isDark, onToggleTheme }) => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-instant ease-token ${
           scrolled
             ? "bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/50"
             : "bg-transparent"
@@ -89,7 +89,7 @@ const Header = ({ isDark, onToggleTheme }) => {
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, "#hero")}
-            className="flex items-center gap-0.5 hover:opacity-80 transition-opacity duration-300 select-none focus-ring"
+            className="flex items-center gap-0.5 hover:opacity-80 transition-opacity duration-enter select-none focus-ring"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             <span className="text-brand-muted font-medium text-lg">&lt;</span>
@@ -109,7 +109,7 @@ const Header = ({ isDark, onToggleTheme }) => {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 aria-current={isActive(link.href) ? "true" : undefined}
-                className={`font-mono text-xs font-medium px-3 py-2 rounded-none transition-colors duration-300 focus-ring ${
+                className={`font-mono text-xs font-medium px-3 py-2 rounded-none transition-colors duration-instant ease-token focus-ring ${
                   isActive(link.href)
                     ? "text-brand-fg bg-brand-border/40"
                     : "text-brand-muted hover:text-brand-fg hover:bg-brand-border/40"
@@ -129,7 +129,7 @@ const Header = ({ isDark, onToggleTheme }) => {
 
             <button
               onClick={onToggleTheme}
-              className="text-brand-muted hover:text-brand-accent transition-colors duration-300 p-2 rounded-none hover:bg-brand-border/40 focus-ring"
+              className="text-brand-muted hover:text-brand-accent transition-colors duration-instant ease-token p-2 rounded-none hover:bg-brand-border/40 focus-ring"
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDark ? <Sun size={19} /> : <Moon size={19} />}
@@ -138,12 +138,12 @@ const Header = ({ isDark, onToggleTheme }) => {
             <a
               href="/Premal_Kadam_Resume.pdf"
               download="Premal_Kadam_Resume.pdf"
-              className="inline-flex items-center gap-1.5 text-brand-muted text-xs font-medium px-3.5 py-2 rounded-none border border-brand-border/50 hover:border-brand-accent hover:text-brand-accent hover:bg-brand-accent/5 transition-all duration-300 group focus-ring"
+              className="inline-flex items-center gap-1.5 text-brand-muted text-xs font-medium px-3.5 py-2 rounded-none border border-brand-border/50 hover:border-brand-accent hover:text-brand-accent hover:bg-brand-accent/5 transition-colors duration-enter ease-token group focus-ring"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               <Download
                 size={13}
-                className="group-hover:translate-y-0.5 transition-transform duration-300"
+                className="group-hover:translate-y-0.5 transition-transform duration-enter ease-token"
               />
               Resume
             </a>
@@ -151,7 +151,7 @@ const Header = ({ isDark, onToggleTheme }) => {
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
-              className="inline-flex items-center justify-center bg-brand-primary text-brand-bg font-semibold text-xs px-5 py-2.5 rounded-none hover:bg-brand-hover active:scale-[0.98] transition-all duration-300 focus-ring"
+              className="inline-flex items-center justify-center bg-brand-primary text-brand-bg font-semibold text-xs px-5 py-2.5 rounded-none hover:bg-brand-hover active:scale-[0.98] transition-colors duration-enter ease-token focus-ring"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 letterSpacing: "-0.04em",
@@ -165,7 +165,7 @@ const Header = ({ isDark, onToggleTheme }) => {
           <div className="md:hidden flex items-center gap-1">
             <button
               onClick={onToggleTheme}
-              className="text-brand-muted hover:text-brand-accent transition-colors duration-300 p-2 rounded-none focus-ring"
+              className="text-brand-muted hover:text-brand-accent transition-colors duration-instant ease-token p-2 rounded-none focus-ring"
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDark ? <Sun size={19} /> : <Moon size={19} />}
@@ -179,14 +179,14 @@ const Header = ({ isDark, onToggleTheme }) => {
             >
               {/* Animate between hamburger and X */}
               <span
-                className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
+                className={`absolute inset-0 flex items-center justify-center transition-colors duration-enter ease-token ${
                   mobileOpen ? "opacity-100 rotate-0" : "opacity-0 rotate-90"
                 }`}
               >
                 <X size={22} />
               </span>
               <span
-                className={`flex items-center justify-center transition-all duration-300 ${
+                className={`flex items-center justify-center transition-colors duration-enter ease-token ${
                   mobileOpen ? "opacity-0 -rotate-90" : "opacity-100 rotate-0"
                 }`}
               >
@@ -204,7 +204,7 @@ const Header = ({ isDark, onToggleTheme }) => {
       <div
         id="mobile-nav-overlay"
         ref={overlayRef}
-        className={`fixed inset-0 z-40 md:hidden flex flex-col overflow-y-auto transition-all duration-300 ease-in-out ${
+        className={`fixed inset-0 z-40 md:hidden flex flex-col overflow-y-auto transition-colors duration-enter ease-token ease-in-out ${
           mobileOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -221,7 +221,7 @@ const Header = ({ isDark, onToggleTheme }) => {
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className={`w-full text-center font-semibold text-xl px-6 py-3.5 rounded-none transition-all duration-300 focus-ring ${
+              className={`w-full text-center font-semibold text-xl px-6 py-3.5 rounded-none transition-colors duration-enter ease-token focus-ring ${
                 isActive(link.href)
                   ? "text-brand-fg bg-brand-border/40"
                   : "text-brand-muted hover:text-brand-fg hover:bg-brand-border/40"
@@ -244,13 +244,13 @@ const Header = ({ isDark, onToggleTheme }) => {
           style={{
             transitionDelay: mobileOpen ? `${navLinks.length * 40}ms` : "0ms",
             transform: mobileOpen ? "translateY(0)" : "translateY(16px)",
-            transition: "transform 0.3s ease-in-out",
+            transition: "transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1)",
           }}
         >
           <a
             href="/Premal_Kadam_Resume.pdf"
             download="Premal_Kadam_Resume.pdf"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-brand-muted text-sm font-medium rounded-none border border-brand-border/50 hover:border-brand-accent hover:text-brand-accent hover:bg-brand-accent/5 transition-all duration-300 focus-ring"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-brand-muted text-sm font-medium rounded-none border border-brand-border/50 hover:border-brand-accent hover:text-brand-accent hover:bg-brand-accent/5 transition-colors duration-enter ease-token focus-ring"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             <Download size={15} />
@@ -260,7 +260,7 @@ const Header = ({ isDark, onToggleTheme }) => {
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, "#contact")}
-            className="inline-flex items-center justify-center bg-brand-primary text-brand-bg font-semibold text-sm px-6 py-3.5 rounded-none hover:bg-brand-hover transition-all duration-300 w-full focus-ring"
+            className="inline-flex items-center justify-center bg-brand-primary text-brand-bg font-semibold text-sm px-6 py-3.5 rounded-none hover:bg-brand-hover transition-colors duration-enter ease-token w-full focus-ring"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             Let's Talk

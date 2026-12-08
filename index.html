@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://portfolio-v2-five-flax-37.vercel.app/" />
   <title>Premal Kadam | Software Developer</title>
 
   <!-- Fonts: linked from the head rather than @import-ed inside a CSS file, so the
@@ -44,14 +46,60 @@
        reads as a flash on a cold or throttled load. -->
   <script>
     (function () {
+      // Palette is chosen before first paint so there is never a light-then-dark flash.
+      // First visit honours the OS preference; an explicit toggle wins forever after.
       try {
         var saved = localStorage.getItem("theme");
-        var dark = saved ? saved === "dark" : true;
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var dark = saved ? saved === "dark" : prefersDark;
         if (dark) document.documentElement.classList.add("dark");
       } catch (e) {
-        /* localStorage can throw in private mode — fall back to the default palette. */
+        /* localStorage can throw in private mode — fall back to the light palette. */
       }
     })();
+  </script>
+
+  <!-- Structured data: lets search engines and AI answer engines describe who this
+       page is about, instead of inferring it from prose. -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Premal Kadam",
+      "jobTitle": "Software Developer",
+      "url": "https://portfolio-v2-five-flax-37.vercel.app/",
+      "email": "premkasdam143@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Thane",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Mumbai University"
+      },
+      "knowsAbout": [
+        "ASP.NET Core",
+        ".NET 8",
+        "C#",
+        "Microservices",
+        "GraphQL",
+        "gRPC",
+        "WebSockets",
+        "Docker",
+        "React",
+        "Next.js",
+        "Clean Architecture",
+        "CQRS"
+      ],
+      "sameAs": [
+        "https://github.com/Premal2002",
+        "https://www.linkedin.com/in/premal-kadam/"
+      ]
+    }
   </script>
 </head>
 

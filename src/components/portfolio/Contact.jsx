@@ -188,7 +188,7 @@ const Contact = () => {
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="text-brand-fg text-sm font-medium hover:text-brand-accent transition-colors duration-300 focus-ring block truncate"
+                        className="inline-flex min-h-[24px] items-center text-brand-fg text-sm font-medium hover:text-brand-accent transition-colors duration-instant ease-token focus-ring max-w-full truncate"
                         style={{ fontFamily: "'Inter', sans-serif" }}
                       >
                         {item.value}
@@ -209,7 +209,7 @@ const Contact = () => {
                     <button
                       type="button"
                       onClick={() => copyValue(item.value, item.label)}
-                      className="shrink-0 p-2 text-brand-muted/60 hover:text-brand-accent transition-colors duration-200 focus-ring"
+                      className="shrink-0 p-2 text-brand-muted/60 hover:text-brand-accent transition-colors duration-instant ease-token focus-ring"
                       aria-label={`Copy ${item.label.toLowerCase()}`}
                     >
                       {copiedField === item.label ? (
@@ -231,18 +231,18 @@ const Contact = () => {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2 px-4 py-2.5 rounded-none border border-brand-border bg-brand-surface/20 hover:border-brand-primary/40 hover:bg-brand-border/30 transition-all duration-300 focus-ring"
+                  className="group flex items-center gap-2 px-4 py-2.5 rounded-none border border-brand-border bg-brand-surface/20 hover:border-brand-primary/40 hover:bg-brand-border/30 transition-colors duration-enter ease-token focus-ring"
                 >
                   <s.icon size={16} className="text-brand-accent" />
                   <span
-                    className="text-brand-muted text-xs font-medium group-hover:text-brand-fg transition-colors duration-300"
+                    className="text-brand-muted text-xs font-medium group-hover:text-brand-fg transition-colors duration-instant ease-token"
                     style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     {s.label}
                   </span>
                   <ArrowUpRight
                     size={12}
-                    className="text-brand-muted opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="text-brand-muted opacity-0 group-hover:opacity-100 transition-opacity duration-enter"
                   />
                 </a>
               ))}
@@ -331,7 +331,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex items-center justify-center gap-2 bg-brand-primary text-brand-bg font-semibold text-sm px-7 py-3.5 rounded-none hover:bg-brand-hover active:scale-[0.98] transition-all duration-300 uppercase tracking-tight disabled:opacity-50 disabled:cursor-not-allowed self-start focus-ring"
+              className="inline-flex items-center justify-center gap-2 bg-brand-primary text-brand-bg font-semibold text-sm px-7 py-3.5 rounded-none hover:bg-brand-hover active:scale-[0.98] transition-colors duration-enter ease-token uppercase tracking-tight disabled:opacity-50 disabled:cursor-not-allowed self-start focus-ring"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 letterSpacing: "-0.04em",

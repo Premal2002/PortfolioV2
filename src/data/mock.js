@@ -137,7 +137,10 @@ export const projects = [
       "React",
       "TypeScript",
     ],
-    github: "https://github.com/Premal2002/WhatsApp-automation-Bot"
+    // The previously linked repo (Premal2002/WhatsApp-automation-Bot) returns
+    // GitHub's 404 page. No public repo by that name exists on the account, so the
+    // card states it plainly instead of shipping a dead link.
+    privateRepo: true,
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -172,6 +175,9 @@ export const projects = [
       "GitHub Actions",
     ],
     github: "https://github.com/Premal2002/TickSyncBackend",
+    // Second public repo; the backend README explicitly says the frontend is not
+    // in that repository, so both links belong on the card.
+    frontend: "https://github.com/Premal2002/TickSyncFrontend",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -199,7 +205,10 @@ export const projects = [
       "React",
       "GoJS",
     ],
-    github: "https://github.com/Premal2002/DeviceMonitoringProject"
+    github: "https://github.com/Premal2002/DeviceMonitoringProject",
+    // The published architecture explorer. This is the site's own title, verified
+    // live: "Device Monitoring System - Architecture".
+    demo: "https://device-monitoring-project.vercel.app",
   },
 
   // ─────────────────────────────────────────────────────────────

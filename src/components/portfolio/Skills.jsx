@@ -40,11 +40,11 @@ const Skills = () => {
             <div
               key={category.title}
               style={motion(stagger(idx, 70))}
-              className="group p-5 sm:p-6 rounded-none border border-brand-border/50 bg-brand-surface/20 hover:border-brand-primary/30 hover:bg-brand-surface/40 transition-all duration-300"
+              className="group p-5 sm:p-6 rounded-none border border-brand-border/50 bg-brand-surface/20 hover:border-brand-primary/30 hover:bg-brand-surface/40 transition-colors duration-enter ease-token"
             >
               {/* Card header */}
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-9 h-9 rounded-none bg-brand-border/50 flex items-center justify-center text-brand-accent group-hover:bg-brand-primary/10 transition-colors duration-300">
+                <div className="w-9 h-9 rounded-none bg-brand-border/50 flex items-center justify-center text-brand-accent group-hover:bg-brand-primary/10 transition-colors duration-enter ease-token">
                   {category.icon}
                 </div>
                 <h3
@@ -60,7 +60,7 @@ const Skills = () => {
                 {category.items.map((skill) => (
                   <span
                     key={skill}
-                    className="font-mono text-brand-accent/90 text-[11px] font-medium px-2.5 py-1 rounded-none border border-brand-border bg-brand-border/20 hover:bg-brand-primary/10 hover:border-brand-primary/40 transition-colors duration-200 cursor-default"
+                    className="font-mono text-brand-accent/90 text-[11px] font-medium px-2.5 py-1 rounded-none border border-brand-border bg-brand-border/20 hover:bg-brand-primary/10 hover:border-brand-primary/40 transition-colors duration-instant ease-token cursor-default"
                   >
                     {skill}
                   </span>

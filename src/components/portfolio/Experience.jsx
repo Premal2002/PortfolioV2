@@ -50,7 +50,7 @@ const Experience = () => {
                   {/* Timeline dot */}
                   <div className="hidden md:flex flex-shrink-0 relative z-10">
                     <div
-                      className={`w-10 h-10 rounded-none flex items-center justify-center border-2 transition-colors duration-300 ${
+                      className={`w-10 h-10 rounded-none flex items-center justify-center border-2 transition-colors duration-enter ease-token ${
                         exp.current
                           ? "bg-brand-primary border-brand-primary"
                           : "bg-brand-surface border-brand-border group-hover:border-brand-primary/50"
@@ -67,7 +67,7 @@ const Experience = () => {
 
                   {/* Content card. `min-w-0` lets long strings wrap instead of
                       forcing the card wider than its grid track. */}
-                  <div className="flex-1 min-w-0 p-5 sm:p-6 md:p-8 rounded-none border border-brand-border/50 bg-brand-surface/20 group-hover:border-brand-primary/20 group-hover:bg-brand-surface/30 transition-all duration-300">
+                  <div className="flex-1 min-w-0 p-5 sm:p-6 md:p-8 rounded-none border border-brand-border/50 bg-brand-surface/20 group-hover:border-brand-primary/20 group-hover:bg-brand-surface/30 transition-colors duration-enter ease-token">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                       <div className="min-w-0">
                         <h3

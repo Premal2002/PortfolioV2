@@ -75,9 +75,9 @@ const About = () => {
               <div
                 key={item.title}
                 style={motion(stagger(i))}
-                className="group flex gap-4 sm:gap-5 p-5 sm:p-6 rounded-none border border-brand-border/50 bg-brand-surface/30 hover:bg-brand-border/30 hover:border-brand-primary/30 transition-all duration-300 cursor-default"
+                className="group flex gap-4 sm:gap-5 p-5 sm:p-6 rounded-none border border-brand-border/50 bg-brand-surface/30 hover:bg-brand-border/30 hover:border-brand-primary/30 transition-colors duration-enter ease-token cursor-default"
               >
-                <div className="flex-shrink-0 w-11 h-11 rounded-none bg-brand-border/50 flex items-center justify-center group-hover:bg-brand-primary/10 transition-colors duration-300">
+                <div className="flex-shrink-0 w-11 h-11 rounded-none bg-brand-border/50 flex items-center justify-center group-hover:bg-brand-primary/10 transition-colors duration-enter">
                   <item.icon size={20} className="text-brand-accent" />
                 </div>
                 <div>
