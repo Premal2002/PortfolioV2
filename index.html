@@ -7,10 +7,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Premal Kadam | Software Developer</title>
 
+  <!-- Fonts: linked from the head rather than @import-ed inside a CSS file, so the
+       preconnect and the stylesheet are discovered by the preload scanner instead of
+       waiting for the bundle to parse. This is the largest single FCP win available. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  />
+
   <!-- Primary Meta -->
   <meta name="title" content="Premal Kadam | Software Developer" />
   <meta name="description"
     content="Software Developer skilled in building modern, high-performance web apps. Explore my projects, experience, and skills." />
+  <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
 
   <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
   <meta property="og:type" content="website" />
@@ -26,6 +38,21 @@
   <meta name="twitter:description"
     content="Software Developer skilled in building modern, high-performance web apps. Explore my projects, experience, and skills." />
   <meta name="twitter:image" content="https://portfolio-v2-five-flax-37.vercel.app/og-preview.png" />
+
+  <!-- Theme is applied before first paint. Reading it in a React effect means the
+       page paints the light palette first and flips to dark a frame later, which
+       reads as a flash on a cold or throttled load. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : true;
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {
+        /* localStorage can throw in private mode — fall back to the default palette. */
+      }
+    })();
+  </script>
 </head>
 
 <body>

@@ -1,17 +1,22 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   darkMode: ["class"],
-  content: ["./src/**/*.{js,jsx,ts,tsx}", "./public/index.html"],
+  // Only files that actually exist — the previous entry pointed at public/index.html,
+  // which is not part of the build.
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        // `font-mono` is the metadata layer: section labels, tech chips, dates,
+        // metrics. Inter carries prose, Space Grotesk carries headings.
+        mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        // ─── Portfolio Theme Tokens ───────────────────────────────────────────
-        // Values are now CSS variables so they respond to .dark / :root switching.
         // ─── Portfolio Theme Tokens ───────────────────────────────────────────
         // RGB channel vars (e.g. "19 19 42") enable Tailwind opacity modifiers:
         // bg-brand-surface/20, border-brand-border/50, hover:bg-brand-surface/40
@@ -69,20 +74,18 @@ module.exports = {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        // Bounded scroll-cue drift. Replaces the endless `animate-bounce`, which
+        // moved the arrow across a 20px band forever and read as restlessness.
+        drift: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(5px)" },
         },
       },
       animation: {

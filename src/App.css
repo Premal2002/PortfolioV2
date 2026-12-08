@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+/* Fonts are loaded from index.html with preconnect — not @import-ed here, because
+   an @import inside a JS-imported stylesheet is only discovered after the bundle
+   parses, which delays first paint. */
 
 .App-logo {
   height: 40vmin;
@@ -11,14 +13,16 @@
   }
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling — disabled under prefers-reduced-motion in index.css */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar — uses CSS variables so it switches with the theme */
+/* Scrollbar every element, not the page: the palette list and the mobile overlay
+   scroll independently and inherited a default chunky bar before. */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: rgb(var(--brand-bg));
@@ -35,4 +39,14 @@ html {
 ::selection {
   background: rgb(var(--brand-fg) / 0.15);
   color: rgb(var(--brand-fg));
+}
+
+/* Clamp helper for the credentials rows */
+@supports (display: -webkit-box) {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }

@@ -20,7 +20,7 @@ const Portfolio = ({ isDark, toggleTheme }) => (
   <div className="App bg-brand-bg min-h-screen">
     <ScrollProgress />
     <Header isDark={isDark} onToggleTheme={toggleTheme} />
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Hero />
       <About />
       <Skills />
@@ -51,6 +51,12 @@ function App() {
 
   return (
     <BrowserRouter>
+      {/* Keyboard users get to skip the nav on every page load. Hidden until focused;
+          the first Tab stop on the document. */}
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <Routes>
         {/* Main portfolio */}
         <Route
