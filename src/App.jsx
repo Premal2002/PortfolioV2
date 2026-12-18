@@ -1,39 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
-import Header from "./components/portfolio/Header";
-import Hero from "./components/portfolio/Hero";
-import About from "./components/portfolio/About";
-import Skills from "./components/portfolio/Skills";
-import Experience from "./components/portfolio/Experience";
-import Projects from "./components/portfolio/Projects";
-import Credentials from "./components/portfolio/Credentials";
-import Contact from "./components/portfolio/Contact";
-import Footer from "./components/portfolio/Footer";
 import NotFound from "./components/portfolio/NotFound";
-import { Toaster } from "./components/ui/toaster";
-import ScrollToTop from "./components/portfolio/ScrollToTop";
-import ScrollProgress from "./components/portfolio/Scrollprogress";
+import AnimePortfolio from "./anime/AnimePortfolio";
 
-// ── Main portfolio page ───────────────────────────────────────────────────────
-const Portfolio = ({ isDark, toggleTheme }) => (
-  <div className="App bg-brand-bg min-h-screen">
-    <ScrollProgress />
-    <Header isDark={isDark} onToggleTheme={toggleTheme} />
-    <main id="main-content" tabIndex={-1}>
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Credentials />
-      <Contact />
-    </main>
-    <Footer />
-    <ScrollToTop />
-    <Toaster />
-  </div>
-);
+// The classic site is only fetched when someone opens /classic.
+const ClassicPortfolio = lazy(() => import("./components/portfolio/ClassicPortfolio"));
 
 // ── App root with router ──────────────────────────────────────────────────────
 function App() {
@@ -58,10 +30,17 @@ function App() {
       </a>
 
       <Routes>
-        {/* Main portfolio */}
+        {/* Anime swordsman experience (three.js) */}
+        <Route path="/" element={<AnimePortfolio />} />
+
+        {/* Original portfolio */}
         <Route
-          path="/"
-          element={<Portfolio isDark={isDark} toggleTheme={toggleTheme} />}
+          path="/classic"
+          element={
+            <Suspense fallback={null}>
+              <ClassicPortfolio isDark={isDark} toggleTheme={toggleTheme} />
+            </Suspense>
+          }
         />
 
         {/* 404 — catches every unmatched route */}
